@@ -1,0 +1,66 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/ci-backend.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/ci-backend.yml"
+  workflow_dispatch:
+
+jobs:
+  lint-and-test:
+    name: Lint and test the API
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+
+    env:
+      NODE_ENV: test
+      MONGODB_URI_TEST: mongodb://127.0.0.1:27017/wapwr_blog_test
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Wait for MongoDB
+        run: |
+          for attempt in $(seq 1 30); do
+            if node -e "const s=require('net').connect(27017,'127.0.0.1');s.on('connect',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1))"; then
+              echo "MongoDB is accepting connections"
+              exit 0
+            fi
+            echo "waiting for MongoDB ($attempt/30)"
+            sleep 2
+          done
+          echo "MongoDB did not start in time"
+          exit 1
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run tests
+        run: npm test

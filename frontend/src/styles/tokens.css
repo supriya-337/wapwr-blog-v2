@@ -1,0 +1,21 @@
+:root {
+  --paper: #fffdf6;
+  --paper-2: #f4eeda;
+  --paper-3: #12100c;
+  --ink: #12100c;
+  --ink-soft: #3a352b;
+  --muted: #6a6353;
+  --rule: #d9d1b9;
+  --accent: #f2b705;
+  --accent-deep: #c28f00;
+  --accent-ink: #12100c;
+
+  --display: 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+  --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+  --sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --container: 1200px;
+  --measure: 64ch;
+  --page-gutter: 28px;
+}
