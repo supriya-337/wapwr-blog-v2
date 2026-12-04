@@ -11,7 +11,7 @@ field on the server, and the React form validates the same rules before it sends
 
 - Live site: https://wapwr-v2-web-dikhyantsatpathy-dev.apps.rm1.0a51.p1.openshiftapps.com
 - API: https://wapwr-v2-api-dikhyantsatpathy-dev.apps.rm1.0a51.p1.openshiftapps.com
-- Images: `koropanda72/wapwr-blog-v2-backend`, `koropanda72/wapwr-blog-v2-frontend`
+- Images: `supriyamandal/wapwr-blog-v2-backend`, `supriyamandal/wapwr-blog-v2-frontend`
 
 ## Stack
 
@@ -82,7 +82,7 @@ Commands used for this variant:
 
 ```bash
 oc new-app --name=wapwr-v2-api \
-  --image=docker.io/koropanda72/wapwr-blog-v2-backend:latest \
+  --image=docker.io/supriyamandal/wapwr-blog-v2-backend:latest \
   -e NODE_ENV=production -e PORT=5000 \
   -e MONGODB_URI=... -e CORS_ORIGIN=https://wapwr-v2-web-...
 oc expose svc/wapwr-v2-api --port=5000
@@ -90,7 +90,7 @@ oc patch route wapwr-v2-api --type merge \
   -p '{"spec":{"tls":{"termination":"edge","insecureEdgeTerminationPolicy":"Redirect"}}}'
 
 oc new-app --name=wapwr-v2-web \
-  --image=docker.io/koropanda72/wapwr-blog-v2-frontend:latest \
+  --image=docker.io/supriyamandal/wapwr-blog-v2-frontend:latest \
   -e API_URL=https://wapwr-v2-api-... -e PORT=8080
 oc expose svc/wapwr-v2-web --port=8080
 ```
